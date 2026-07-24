@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "workspace_root": "/data/zhoutaichang",
+  "profile": "tzhouam",
+  "folders": [
+    "rebase",
+    "copilot",
+    "feature",
+    "refactor"
+  ],
+  "features": {
+    "install_tools": true,
+    "interactive_auth": true,
+    "default_grilling": true,
+    "codex_review_gate": true
+  },
+  "repositories": [
+    {
+      "repo": "vllm-project/vllm",
+      "path": "rebase/vllm"
+    },
+    {
+      "repo": "vllm-project/vllm-omni",
+      "path": "rebase/vllm-omni"
+    },
+    {
+      "repo": "tzhouam/vllm-omni-rebase-agent",
+      "path": "rebase/vllm-omni-rebase-agent"
+    },
+    {
+      "repo": "vllm-project/vllm-omni",
+      "path": "copilot/vllm-omni"
+    },
+    {
+      "repo": "JiusiServe/InferMatrixCopilot",
+      "path": "copilot/InferMatrixCopilot"
+    },
+    {
+      "repo": "vllm-project/vllm-omni",
+      "path": "feature/vllm-omni"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "path": "refactor/vllm"
+    },
+    {
+      "repo": "vllm-project/vllm-omni",
+      "path": "refactor/vllm-omni"
+    }
+  ],
+  "env_files": [
+    {
+      "path": "rebase/vllm-omni-rebase-agent/.env",
+      "values": {
+        "ROOT_PATH": "${workspace_root}/rebase",
+        "VLLM_PATH": "${workspace_root}/rebase/vllm",
+        "OMNI_PATH": "${workspace_root}/rebase/vllm-omni",
+        "PROMPTS_PATH": "${workspace_root}/rebase/vllm-omni-rebase-agent",
+        "REBASE_VENV": "${workspace_root}/rebase/.venv",
+        "REBASE_PYTHON": "${workspace_root}/rebase/.venv/bin/python",
+        "BASELINE_VENV": "${workspace_root}/feature/.venv",
+        "BASELINE_PYTHON": "${workspace_root}/feature/.venv/bin/python",
+        "HF_HOME": "/data/models"
+      }
+    },
+    {
+      "path": "copilot/InferMatrixCopilot/.env",
+      "values": {
+        "AGENT_MODEL": "claude-sonnet-5",
+        "REPO_PATHS": "{\"vllm-omni\": \"${workspace_root}/copilot/vllm-omni\"}",
+        "DEFAULT_REPO": "vllm-omni",
+        "REPO_FULL_NAMES": "{\"vllm-omni\": \"vllm-project/vllm-omni\"}",
+        "VLLM_OMNI_REPO": "${workspace_root}/copilot/vllm-omni",
+        "VLLM_UPSTREAM_REPO": "${workspace_root}/rebase/vllm",
+        "REBASE_AGENT_ROOT": "${workspace_root}/rebase/vllm-omni-rebase-agent",
+        "REBASE_ORCHESTRATOR_CMD": "${workspace_root}/rebase/.venv/bin/omni-rebase-orchestrator --dry-run",
+        "ALLOW_PUSH": "0",
+        "ALLOW_POST": "0"
+      }
+    }
+  ],
+  "python_projects": [
+    {
+      "path": "rebase/vllm-omni-rebase-agent",
+      "venv": "rebase/.venv",
+      "extras": "dev"
+    },
+    {
+      "path": "copilot/InferMatrixCopilot",
+      "venv": "copilot/.venv",
+      "extras": "dev"
+    }
+  ]
+}

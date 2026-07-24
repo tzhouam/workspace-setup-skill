@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "workspace_root": "/srv/workspaces/example",
+  "profile": "example-user",
+  "folders": [
+    "development",
+    "review"
+  ],
+  "features": {
+    "install_tools": true,
+    "interactive_auth": true,
+    "default_grilling": true,
+    "codex_review_gate": false
+  },
+  "repositories": [
+    {
+      "repo": "OWNER/REPOSITORY",
+      "path": "development/REPOSITORY"
+    }
+  ],
+  "env_files": [
+    {
+      "path": "development/REPOSITORY/.env",
+      "values": {
+        "WORKSPACE_ROOT": "${workspace_root}",
+        "REPOSITORY_PATH": "${workspace_root}/development/REPOSITORY"
+      }
+    }
+  ],
+  "python_projects": []
+}
